@@ -293,6 +293,3 @@ StegoVault was developed as a practical demonstration of how graphical interface
 
 ---
 
-## 📄 License
-
-No license has been specified yet. Add a license (for example, MIT) only if you intend to make the project available under those terms.
