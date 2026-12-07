@@ -165,13 +165,6 @@ The desktop interface provides:
 - Encode and Decode actions.
 - Image capacity, LSB noise, and entropy information.
 - Optional SHA-256 verification during decoding.
-
-> **Screenshots:** Add your actual application screenshots to a folder such as `docs/images/` and reference them below.
->
-> ```md
-> ![StegoVault application interface](docs/images/stegovault-interface.png)
-> ```
-
 ---
 
 ## 🚀 Installation and Setup
@@ -184,11 +177,9 @@ The desktop interface provides:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/StegoVault.git
+git clone https://github.com/ehsannoman/StegoVault.git
 cd StegoVault
 ```
-
-Replace `YOUR-USERNAME` and the repository name with your actual GitHub details.
 
 ### 2. Create a virtual environment
 
