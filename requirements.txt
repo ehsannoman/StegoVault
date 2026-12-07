@@ -1,0 +1,4 @@
+Pillow
+cryptography
+PyQt5
+qrcode

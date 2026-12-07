@@ -1,0 +1,34 @@
+flowchart TD
+    A[User] --> B[PyQt5 GUI - gui_app.py]
+    B --> C{Operation}
+
+    C -->|Encode| D[Select Cover Image and Payloads]
+    D --> E[Payload Preparation - stego_backend.py]
+    E --> F[Serialization and Optional Zlib Compression]
+    F --> G[Encryption - crypto_utils.py]
+    G --> H[PBKDF2-HMAC-SHA256 Key Derivation]
+    H --> I[Fernet Encryption]
+    I --> J[LSB Embedding - steg_utils.py]
+    J --> K[Decoy Payload: first 30% region]
+    J --> L[Real Payload: remaining 70% region]
+    K --> M[Output PNG Image]
+    L --> M
+    M --> N[SHA-256 Hash Generation]
+    N --> O[.sha256 Sidecar File]
+
+    C -->|Decode| P[Select Encoded PNG and Enter Password]
+    P --> Q[Optional SHA-256 Integrity Check]
+    Q --> R[Extract Real Region First]
+    R --> S{Decryption and Parsing Successful?}
+    S -->|Yes| T[Return Real Payload]
+    S -->|No| U[Extract Decoy Region]
+    U --> V{Decryption and Parsing Successful?}
+    V -->|Yes| W[Return Decoy Payload]
+    V -->|No| X[Decoding Error]
+
+    T --> Y[Display Text or Save Extracted File]
+    W --> Y
+
+    B --> Z[Image Analysis - detector.py]
+    Z --> Z1[LSB Noise Fraction]
+    Z --> Z2[Combined RGB Histogram Entropy]
